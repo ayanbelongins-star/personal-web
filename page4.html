@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Letter To You 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+min-height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+overflow:hidden;
+
+font-family:'Poppins',sans-serif;
+
+background:
+radial-gradient(circle at top left,
+rgba(173,216,255,.45),
+transparent 35%),
+
+radial-gradient(circle at bottom right,
+rgba(255,210,230,.25),
+transparent 40%),
+
+linear-gradient(
+135deg,
+#edf5ff,
+#f8f7f2);
+}
+
+/* Floating particles */
+
+.particles{
+
+position:fixed;
+inset:0;
+
+background-image:
+radial-gradient(circle,
+rgba(255,255,255,.8) 1px,
+transparent 1px);
+
+background-size:55px 55px;
+
+opacity:.35;
+
+animation:floatParticles 30s linear infinite;
+}
+
+@keyframes floatParticles{
+
+from{
+transform:translateY(0);
+}
+
+to{
+transform:translateY(-120px);
+}
+}
+
+/* Sorry Rain */
+
+.rain{
+
+position:fixed;
+inset:0;
+
+pointer-events:none;
+overflow:hidden;
+}
+
+.sorry{
+
+position:absolute;
+
+color:
+rgba(255,255,255,.55);
+
+font-size:20px;
+
+font-weight:300;
+
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+
+from{
+transform:translateY(-120px);
+}
+
+to{
+transform:translateY(120vh);
+}
+}
+
+/* Petals */
+
+.petal{
+
+position:absolute;
+
+font-size:22px;
+
+pointer-events:none;
+
+animation:petalFall linear infinite;
+}
+
+@keyframes petalFall{
+
+0%{
+transform:
+translateY(-50px)
+rotate(0deg);
+opacity:1;
+}
+
+100%{
+transform:
+translateY(120vh)
+rotate(360deg);
+opacity:0;
+}
+}
+
+/* Letter Column */
+
+.letter-column{
+
+width:700px;
+max-width:92vw;
+
+height:85vh;
+
+background:
+rgba(255,250,245,.92);
+
+backdrop-filter:blur(14px);
+
+border-radius:30px;
+
+padding:50px;
+
+overflow-y:auto;
+
+box-shadow:
+0 25px 60px rgba(0,0,0,.08);
+
+position:relative;
+
+z-index:5;
+}
+
+/* Bandage */
+
+.bandage{
+
+position:absolute;
+
+top:25px;
+right:25px;
+
+width:80px;
+height:80px;
+}
+
+.band1,
+.band2{
+
+position:absolute;
+
+background:#eadcbf;
+
+border-radius:10px;
+}
+
+.band1{
+
+width:80px;
+height:22px;
+
+top:29px;
+}
+
+.band2{
+
+width:22px;
+height:80px;
+
+left:29px;
+}
+
+/* Heading */
+
+h1{
+
+font-family:'Caveat',cursive;
+
+font-size:4rem;
+
+text-align:center;
+
+color:#425565;
+
+margin-bottom:25px;
+}
+
+/* Letter Text */
+
+#letterText{
+
+font-size:1.08rem;
+
+line-height:2.1;
+
+color:#5e6973;
+
+white-space:pre-wrap;
+
+min-height:400px;
+}
+
+/* Signature */
+
+.signature{
+
+margin-top:35px;
+
+font-family:'Caveat',cursive;
+
+font-size:2.5rem;
+
+text-align:right;
+
+color:#425565;
+}
+
+/* Button */
+
+.next-btn{
+
+margin-top:30px;
+
+display:block;
+
+margin-left:auto;
+margin-right:auto;
+
+border:none;
+
+padding:15px 35px;
+
+border-radius:40px;
+
+cursor:pointer;
+
+font-size:1rem;
+
+background:
+linear-gradient(
+135deg,
+#c2e9fb,
+#a1c4fd);
+
+transition:.3s;
+}
+
+.next-btn:hover{
+
+transform:
+translateY(-3px)
+scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="particles"></div>
+
+<div class="rain" id="rain"></div>
+
+<div id="petals"></div>
+
+<div class="letter-column">
+
+<div class="bandage">
+
+<div class="band1"></div>
+<div class="band2"></div>
+
+</div>
+
+<h1>I'm Sorry 🤍</h1>
+
+<div id="letterText"></div>
+
+<div class="signature">
+— Yours ❤️
+</div>
+
+<button
+class="next-btn"
+onclick="location.href='page5.html'">
+
+✨ thank youuuu vaniiiii
+
+</button>
+
+</div>
+
+<script>
+
+/* Sorry Rain */
+
+const rain =
+document.getElementById("rain");
+
+for(let i=0;i<80;i++){
+
+const item =
+document.createElement("div");
+
+item.className="sorry";
+
+item.innerText="sorry";
+
+item.style.left=
+Math.random()*100+"vw";
+
+item.style.animationDuration=
+(8+Math.random()*8)+"s";
+
+item.style.animationDelay=
+Math.random()*5+"s";
+
+rain.appendChild(item);
+}
+
+/* Flower Petals */
+
+const petals =
+document.getElementById("petals");
+
+for(let i=0;i<25;i++){
+
+const petal =
+document.createElement("div");
+
+petal.className="petal";
+
+petal.innerHTML=
+Math.random()>.5
+? "🌸"
+: "🤍";
+
+petal.style.left=
+Math.random()*100+"vw";
+
+petal.style.animationDuration=
+(8+Math.random()*8)+"s";
+
+petal.style.animationDelay=
+Math.random()*5+"s";
+
+petals.appendChild(petal);
+}
+
+/* Typewriter Letter */
+
+const text = `
+
+Dear _VANIIII...._____,
+
+I know I made mistakes.
+
+I know  i hard troubled you a lot,
+maine bhot patince test kiya , bhot pkaya , bhot frustate kiya 
+and for that I am truly sorry.
+
+You deserved more understanding,
+more patience,
+and a better version of me.
+
+This letter is not written to force forgiveness.
+
+It is written because you deserve a sincere apology. and i haave reaally realized and meant it 
+
+YAAr i m vey much guitly 
+
+I cannot change what happened,
+but I have learnt from it ,
+grow from it,
+and become better because of it.
+
+ab jaan bhi de yaaarrr
+
+ if ever i harmed your peace , disturbed your commitments , over exaggerated 
+ than i m realyy sooo soorryyyyyy
+
+
+Thank you for taking the time
+to read this letter.
+
+No matter what happens,
+I will always respect your 
+
+
+bda dil rkh ke jaane dena yaar  .. bs ittu sa krde 
+
+maaf krdena yaar :(
+
+so so sso sorryyyy sorryyyyy soryyyyyyyyy
+
+
+`;
+
+let i = 0;
+
+function typeWriter(){
+
+if(i < text.length){
+
+document.getElementById(
+"letterText"
+).innerHTML += text.charAt(i);
+
+i++;
+
+setTimeout(
+typeWriter,
+30
+);
+
+}
+}
+
+typeWriter();
+
+</script>
+
+</body>
+</html>

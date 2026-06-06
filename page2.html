@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Letters For You 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    overflow:hidden;
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+    radial-gradient(circle at top left,
+    rgba(173,216,255,.45),
+    transparent 35%),
+
+    radial-gradient(circle at bottom right,
+    rgba(255,210,230,.30),
+    transparent 40%),
+
+    linear-gradient(
+    135deg,
+    #edf5ff,
+    #f8f7f2);
+}
+
+/* Floating particles */
+
+.particles{
+
+    position:fixed;
+    inset:0;
+
+    background-image:
+    radial-gradient(circle,
+    rgba(255,255,255,.8) 1px,
+    transparent 1px);
+
+    background-size:55px 55px;
+
+    opacity:.35;
+
+    animation:float 30s linear infinite;
+}
+
+@keyframes float{
+
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(-120px);
+    }
+}
+
+/* Heading */
+
+h1{
+
+    font-family:'Playfair Display',serif;
+
+    color:#36454f;
+
+    font-size:3rem;
+
+    margin-bottom:15px;
+
+    z-index:5;
+}
+
+.subtitle{
+
+    color:#667784;
+
+    margin-bottom:50px;
+
+    z-index:5;
+}
+
+/* Envelopes */
+
+.envelope-container{
+
+    display:flex;
+
+    gap:80px;
+
+    z-index:5;
+}
+
+.envelope{
+
+    width:240px;
+    height:160px;
+
+    position:relative;
+
+    cursor:pointer;
+
+    transition:.4s;
+}
+
+.envelope:hover{
+
+    transform:
+    translateY(-10px)
+    scale(1.05);
+}
+
+/* Envelope body */
+
+.envelope-body{
+
+    width:100%;
+    height:100%;
+
+    background:#f6ead8;
+
+    border-radius:8px;
+
+    box-shadow:
+    0 20px 35px rgba(0,0,0,.12);
+
+    position:absolute;
+}
+
+/* Top flap */
+
+.envelope-top{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background:#ecd8bc;
+
+    clip-path:
+    polygon(
+    0 0,
+    100% 0,
+    50% 55%
+    );
+
+    z-index:3;
+
+    transition:.8s;
+
+    transform-origin:top;
+}
+
+/* Overlay */
+
+.overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    rgba(0,0,0,.25);
+
+    backdrop-filter:blur(5px);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.4s;
+
+    z-index:20;
+}
+
+.overlay.show{
+
+    opacity:1;
+    visibility:visible;
+}
+
+/* Letter */
+
+.letter{
+
+    position:fixed;
+
+    top:50%;
+    left:50%;
+
+    transform:
+    translate(-50%,-50%)
+    scale(0);
+
+    width:650px;
+
+    max-width:90vw;
+
+    background:#fffef8;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    box-shadow:
+    0 25px 60px rgba(0,0,0,.15);
+
+    z-index:25;
+
+    transition:.5s;
+}
+
+.letter.show{
+
+    transform:
+    translate(-50%,-50%)
+    scale(1);
+}
+
+.letter h2{
+
+    font-family:
+    'Playfair Display',serif;
+
+    margin-bottom:20px;
+
+    color:#36454f;
+}
+
+.message{
+
+    color:#555;
+
+    line-height:1.9;
+
+    min-height:120px;
+}
+
+/* Close */
+
+.close-btn{
+
+    margin-top:25px;
+
+    border:none;
+
+    padding:12px 25px;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    background:#d7e8ff;
+}
+
+/* Special Button */
+
+.special-btn{
+
+    margin-top:50px;
+
+    border:none;
+
+    padding:16px 40px;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+    background:
+    linear-gradient(
+    135deg,
+    #8ec5fc,
+    #e0c3fc);
+
+    box-shadow:
+    0 15px 30px rgba(142,197,252,.35);
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.4s;
+
+    z-index:5;
+}
+
+.special-btn.show{
+
+    opacity:1;
+
+    pointer-events:auto;
+}
+
+.special-btn:hover{
+
+    transform:
+    translateY(-4px)
+    scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="particles"></div>
+
+<h1>Before We Continue 🤍</h1>
+
+<p class="subtitle">
+I left two small notes for you...
+</p>
+
+<div class="envelope-container">
+
+    <div class="envelope"
+    onclick="openLetter(1)">
+
+        <div class="envelope-top"></div>
+        <div class="envelope-body"></div>
+
+    </div>
+
+    <div class="envelope"
+    onclick="openLetter(2)">
+
+        <div class="envelope-top"></div>
+        <div class="envelope-body"></div>
+
+    </div>
+
+</div>
+
+<button
+id="specialBtn"
+class="special-btn"
+onclick="location.href='page3.html'">
+
+✨ Something Special For You
+
+</button>
+
+<div
+class="overlay"
+id="overlay">
+</div>
+
+<div
+class="letter"
+id="letter">
+
+<h2 id="letterTitle"></h2>
+
+<p
+class="message"
+id="message">
+</p>
+
+<button
+class="close-btn"
+onclick="closeLetter()">
+
+Close 🤍
+
+</button>
+
+</div>
+
+<script>
+
+let openedLetters = new Set();
+
+const letters = {
+
+1:{
+title:"A Small Note 🤍",
+
+message:
+`Thank you for giving me these few moments.
+
+Before anything else,
+I   know that i m the blunderous nerdy dumb lacking brains
+ but pls hear me for the next few mins with same honesty as you do
+ ...`
+},
+
+2:{
+title:"one more thing 🌸",
+
+message:
+`There is something special
+yaar i have troubled you alot , bhot pkayay 
+bhot bkwas cheeze kri , bhot rr ,.. but u always
+patiently handled even if i worsend .. tu schi mai
+bhot achi hai ..one of best peps of my life..
+ i have realized my mistakes ...
+
+
+
+
+
+After this note,
+pls continue .`
+}
+
+};
+
+function openLetter(id){
+
+openedLetters.add(id);
+
+document
+.getElementById("overlay")
+.classList.add("show");
+
+document
+.getElementById("letter")
+.classList.add("show");
+
+document
+.getElementById("letterTitle")
+.innerText =
+letters[id].title;
+
+typeWriter(
+letters[id].message
+);
+
+if(
+openedLetters.has(1)
+&&
+openedLetters.has(2)
+){
+
+document
+.getElementById("specialBtn")
+.classList.add("show");
+
+}
+}
+
+function closeLetter(){
+
+document
+.getElementById("overlay")
+.classList.remove("show");
+
+document
+.getElementById("letter")
+.classList.remove("show");
+}
+
+function typeWriter(text){
+
+const element =
+document.getElementById("message");
+
+element.innerHTML = "";
+
+let i = 0;
+
+function type(){
+
+if(i < text.length){
+
+element.innerHTML +=
+text.charAt(i);
+
+i++;
+
+setTimeout(type,20);
+}
+}
+
+type();
+}
+
+</script>
+
+</body>
+</html>

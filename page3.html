@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Something Special For You 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+
+    background:
+    radial-gradient(circle at top left,
+    rgba(173,216,255,.45),
+    transparent 35%),
+
+    radial-gradient(circle at bottom right,
+    rgba(255,210,230,.25),
+    transparent 40%),
+
+    linear-gradient(
+    135deg,
+    #edf5ff,
+    #f7f4ef);
+}
+
+/* Floating particles */
+
+.particles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+
+    background-image:
+    radial-gradient(circle,
+    rgba(255,255,255,.9) 1px,
+    transparent 1px);
+
+    background-size:55px 55px;
+
+    opacity:.4;
+
+    animation:floatParticles 30s linear infinite;
+}
+
+@keyframes floatParticles{
+    from{transform:translateY(0);}
+    to{transform:translateY(-120px);}
+}
+
+/* Main Card */
+
+.card{
+
+    width:900px;
+    max-width:92vw;
+
+    text-align:center;
+
+    background:
+    rgba(255,255,255,.35);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.4);
+
+    border-radius:30px;
+
+    padding:40px;
+
+    box-shadow:
+    0 25px 50px rgba(0,0,0,.08);
+}
+
+h1{
+    font-family:'Playfair Display',serif;
+    font-size:3rem;
+    color:#36454f;
+    margin-bottom:15px;
+}
+
+.message{
+    color:#617483;
+    margin-bottom:35px;
+    line-height:1.8;
+}
+
+/* Balloons */
+
+.balloon-area{
+    display:flex;
+    justify-content:center;
+    gap:100px;
+}
+
+.balloon{
+    font-size:7rem;
+    cursor:pointer;
+    user-select:none;
+
+    animation:
+    balloonFloat 3s ease-in-out infinite;
+}
+
+@keyframes balloonFloat{
+
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0);}
+}
+
+.popped{
+    animation:pop .5s forwards;
+}
+
+@keyframes pop{
+
+    to{
+        opacity:0;
+        transform:scale(2);
+    }
+}
+
+/* Photo Reveal */
+
+.photo-card{
+    display:none;
+    margin-top:30px;
+}
+
+.photo-card.show{
+    display:block;
+    animation:fadeUp 1s ease;
+}
+
+.photo{
+    width:320px;
+    height:320px;
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:10px solid white;
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,.18);
+
+    animation:photoReveal .8s ease;
+}
+
+@keyframes photoReveal{
+
+    0%{
+        opacity:0;
+        transform:scale(.2) rotate(-10deg);
+    }
+
+    100%{
+        opacity:1;
+        transform:scale(1) rotate(0deg);
+    }
+}
+
+#typeText{
+
+    margin-top:20px;
+
+    color:#36454f;
+
+    font-size:1.9rem;
+
+    min-height:80px;
+}
+
+/* Hearts */
+
+.heart{
+
+    position:fixed;
+
+    font-size:2rem;
+
+    pointer-events:none;
+
+    animation:heartFloat 4s linear forwards;
+}
+
+@keyframes heartFloat{
+
+    from{
+        opacity:1;
+        transform:translateY(0) scale(.8);
+    }
+
+    to{
+        opacity:0;
+        transform:translateY(-250px) scale(1.5);
+    }
+}
+
+/* Postcard */
+
+.postcard{
+
+    display:none;
+
+    margin:40px auto;
+
+    width:260px;
+
+    cursor:pointer;
+}
+
+.postcard.show{
+    display:block;
+    animation:fadeUp 1s ease;
+}
+
+.postcard-inner{
+
+    background:#fff8ef;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.12);
+}
+
+/* Overlay */
+
+.memory-overlay{
+
+    position:fixed;
+    inset:0;
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    background:
+    rgba(255,255,255,.15);
+
+    backdrop-filter:blur(20px);
+
+    z-index:100;
+}
+
+.memory-overlay.show{
+    display:flex;
+}
+
+.memory-card{
+
+    width:750px;
+    max-width:90vw;
+
+    background:
+    rgba(255,255,255,.85);
+
+    border-radius:25px;
+
+    padding:30px;
+
+    text-align:center;
+
+    box-shadow:
+    0 25px 50px rgba(0,0,0,.15);
+}
+
+.memory-image{
+
+    width:100%;
+    max-height:450px;
+
+    object-fit:cover;
+
+    border-radius:18px;
+
+    margin-bottom:20px;
+}
+
+audio{
+    width:100%;
+    margin-top:20px;
+}
+
+.next-btn{
+
+    display:none;
+
+    margin-top:25px;
+
+    border:none;
+
+    padding:15px 35px;
+
+    border-radius:40px;
+
+    cursor:pointer;
+
+    font-size:1rem;
+
+    background:
+    linear-gradient(
+    135deg,
+    #c2e9fb,
+    #a1c4fd);
+}
+
+.next-btn:hover{
+    transform:scale(1.05);
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="particles"></div>
+
+<div class="card">
+
+    <h1>Something Special For You 🤍</h1>
+
+    <p class="message">
+        I left a little surprise for you...
+    </p>
+
+    <div class="balloon-area">
+
+        <div
+        class="balloon"
+        id="balloon1"
+        onclick="showPhoto()">
+            🎈
+        </div>
+
+        <div
+        class="balloon"
+        id="balloon2"
+        onclick="showPostcard()">
+            🎈
+        </div>
+
+    </div>
+
+    <div
+    class="photo-card"
+    id="photoCard">
+
+        <img
+        src="memory.jpg.jpeg"
+        class="photo"
+        alt="Memory">
+
+        <h2 id="typeText"></h2>
+
+    </div>
+
+    <div
+    class="postcard"
+    id="postcard">
+
+        <div class="postcard-inner">
+
+            <div style="font-size:3rem;">
+                📮
+            </div>
+
+            <h3>Open Me</h3>
+
+            <p>
+                A little memory awaits...
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div
+class="memory-overlay"
+id="memoryOverlay">
+
+    <div class="memory-card">
+
+        <img
+        src="memory.jpg.jpeg"
+        class="photo"
+        alt="Memory">
+
+        <h2>Listen Carefully 🤍</h2>
+
+        <audio
+        id="voiceNote"
+        controls>
+
+            <source
+            src="voice.mp3.aac"
+            type="audio/aac">
+
+            Your browser does not support audio.
+
+        </audio>
+
+        <button
+        class="next-btn"
+        id="nextBtn"
+        onclick="location.href='page4.html'">
+
+            💌 Read My Letter
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+const photoCard =
+document.getElementById("photoCard");
+
+const postcard =
+document.getElementById("postcard");
+
+const overlay =
+document.getElementById("memoryOverlay");
+
+const voice =
+document.getElementById("voiceNote");
+
+const nextBtn =
+document.getElementById("nextBtn");
+
+function showPhoto(){
+
+    const balloon1 =
+    document.getElementById("balloon1");
+
+    const balloon2 =
+    document.getElementById("balloon2");
+
+    balloon1.classList.add("popped");
+
+    photoCard.style.display = "block";
+
+    photoCard.classList.add("show");
+
+    typeWriter(
+    "Aap toh bahot sundar ho ❤️"
+    );
+
+    createHearts();
+
+    setTimeout(()=>{
+
+        photoCard.style.opacity = "0";
+
+        setTimeout(()=>{
+
+            photoCard.style.display = "none";
+
+            balloon2.style.display = "block";
+
+        },1000);
+
+    },6000);
+}
+
+function showPostcard(){
+
+    const balloon2 =
+    document.getElementById("balloon2");
+
+    balloon2.classList.add("popped");
+
+    photoCard.style.display = "none";
+
+    setTimeout(()=>{
+
+        postcard.style.display = "block";
+
+    },600);
+}
+
+function typeWriter(text){
+
+    const target =
+    document.getElementById("typeText");
+
+    target.innerHTML="";
+
+    let i=0;
+
+    function type(){
+
+        if(i<text.length){
+
+            target.innerHTML +=
+            text.charAt(i);
+
+            i++;
+
+            setTimeout(type,70);
+        }
+    }
+
+    type();
+}
+
+function createHearts(){
+
+    for(let i=0;i<20;i++){
+
+        setTimeout(()=>{
+
+            const heart =
+            document.createElement("div");
+
+            heart.className="heart";
+
+            heart.innerHTML =
+            Math.random()>.5
+            ? "❤️"
+            : "✨";
+
+            heart.style.left =
+            Math.random()*100+"vw";
+
+            heart.style.bottom =
+            "100px";
+
+            document.body.appendChild(
+            heart
+            );
+
+            setTimeout(()=>{
+
+                heart.remove();
+
+            },4000);
+
+        },i*150);
+    }
+}
+
+postcard.addEventListener(
+"click",
+()=>{
+
+    overlay.classList.add(
+    "show"
+    );
+
+    voice.play();
+});
+
+voice.addEventListener(
+"ended",
+()=>{
+
+    nextBtn.style.display =
+    "inline-block";
+});
+
+</script>
+
+</body>
+</html>
